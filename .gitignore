@@ -1,0 +1,30 @@
+# Python cache and local environments
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+
+# Local agent / workspace metadata
+.codex/
+.agents/
+
+# Generated site output
+site/
+
+# Generated distribution artifacts
+docs/assets/pa2_skeleton.zip
+docs/assets/pa2_solution.zip
+
+# Hidden / solution-side content that should not be published in a public repo
+pa2_solution/
+pa2_skeleton/test_hidden.zip
+
+# Optional local build outputs
+briefing/src/main.pdf
+

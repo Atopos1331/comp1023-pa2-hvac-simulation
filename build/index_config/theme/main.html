@@ -1,0 +1,113 @@
+{% macro render_toc(items) -%}
+  {% if items %}
+    <ul class="mb-0" style="padding-left: 20px">
+      {% for item in items %}
+        <li><a href="{{ item.url | url }}">{{ item.title }}</a></li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{%- endmacro %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    {% set meta = page.meta if page and page.meta else {} %}
+    {% set page_title = config.extra.page_title or meta.pagetitle or meta.page_title or config.site_description or config.site_name %}
+    {% set course_code = config.extra.course_code or meta.coursecode or meta.course_code or config.site_name %}
+    {% set course_name = config.extra.course_name or meta.coursename or meta.course_name or "" %}
+    {% set assignment_label = config.extra.assignment_label or meta.assignmentlabel or meta.assignment_label or (page.title if page else config.site_name) %}
+    {% set assignment_topic = config.extra.assignment_topic or meta.assignmenttopic or meta.assignment_topic or "" %}
+    {% set maintainers = config.extra.maintainers or [] %}
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="{{ page_title }}" />
+    <meta
+      name="author"
+      content="{% for maintainer in maintainers %}{{ maintainer.name }}{% if not loop.last %}, {% endif %}{% endfor %}"
+    />
+    <title>{{ page_title }}</title>
+
+    <link href="{{ 'vendor/bootstrap/css/bootstrap.min.css' | url }}" rel="stylesheet" />
+    <link href="{{ 'css/blog-home.css' | url }}" rel="stylesheet" />
+    <link href="{{ 'vendor/prism/prism.css' | url }}" rel="stylesheet" />
+    <link href="{{ 'extra.css' | url }}" rel="stylesheet" />
+  </head>
+
+  <body>
+    <script src="{{ 'vendor/prism/prism.js' | url }}"></script>
+
+    <div class="container">
+      <div class="row">
+        <div class="col-md-9">
+          <h2 class="my-4">
+            <span style="color: darkblue">{{ course_code }}</span>
+            <small>{{ course_name }}</small>
+          </h2>
+
+          <h3 class="my-4">
+            {{ assignment_label }}
+            <span style="color: #660066">{{ assignment_topic }}</span>
+          </h3>
+
+          <div class="pa-rendered-content">
+            {% if page %}
+              {{ page.content }}
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="sticky-top">
+            <div class="card my-4">
+              <h5 class="card-header">Menu</h5>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-lg-12">{{ render_toc(page.toc.items if page and page.toc else []) }}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card my-4">
+              <h5 class="card-header">Page maintained by</h5>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-lg-12">
+                    <ul class="list-unstyled mb-0 maintainer-list">
+                      {% for maintainer in maintainers %}
+                        <li>{{ maintainer.name }}</li>
+                        <li>&#9993; <a href="mailto:{{ maintainer.email }}">{{ maintainer.email }}</a></li>
+                      {% endfor %}
+                      <li class="nowrap">Last Modified: 21/05/2026, 00:05:15</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card my-4">
+              <h5 class="card-header">Homepage</h5>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-lg-12">
+                    <ul class="list-unstyled mb-0">
+                      <li><a href="{{ config.extra.homepage_url }}">Course Homepage</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="py-5 bg-dark">
+      <div class="container">
+        <p class="m-0 text-center text-white">
+          Maintained by COMP 1023 Teaching Team &copy; 2026 HKUST Computer Science and Engineering
+        </p>
+      </div>
+    </footer>
+    <script src="{{ 'vendor/jquery/jquery.min.js' | url }}"></script>
+    <script src="{{ 'vendor/bootstrap/js/bootstrap.bundle.min.js' | url }}"></script>
+  </body>
+</html>

@@ -1,0 +1,67 @@
+site_name: COMP 1023 Programming Assignment 2
+site_description: HVAC Simulation and Optimization System
+site_url: ""
+
+docs_dir: ../../docs
+site_dir: ../../site
+
+theme:
+  name: material
+  custom_dir: theme
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - content.code.annotate
+    - toc.follow
+  palette:
+    - scheme: default
+      primary: blue grey
+      accent: indigo
+
+hooks:
+  - ../build_index.py
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - meta
+  - md_in_html
+  - tables
+  - toc:
+      permalink: false
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: false
+      use_pygments: false
+  - pymdownx.inlinehilite
+  - pymdownx.saneheaders
+  - pymdownx.smartsymbols
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra:
+  title: Programming Assignment 2
+  page_title: "COMP 1023 Programming Assignment 2: HVAC Simulation and Optimization System"
+  course_code: COMP 1023
+  course_name: Introduction to Python Programming
+  assignment_label: Programming Assignment 2
+  assignment_topic: HVAC Simulation and Optimization System
+  homepage_url: https://course.cse.ust.hk/comp1023
+  maintainers:
+    - name: CHUI, Tsz Tou
+      email: ctts@ust.hk
+    - name: JIAN, Yu Kei
+      email: ykjian@connect.ust.hk
+    - name: LIU, Bowen
+      email: bliubz@connect.ust.hk
+    - name: CHEN, Yifu
+      email: ychennc@connect.ust.hk
+
+nav:
+  - Assignment Guide: index.md
